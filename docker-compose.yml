@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    image: vision-api:latest
+    ports:
+      - "8000:8000"
+    environment:
+      VISION_LOG_LEVEL: INFO
+      VISION_MAX_UPLOAD_BYTES: "2097152"
+      VISION_MAX_BATCH_SIZE: "16"
+    restart: unless-stopped
