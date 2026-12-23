@@ -1,0 +1,132 @@
+{
+  "model": "SmallCNN",
+  "version": "1.0.0",
+  "dataset": "Fashion-MNIST",
+  "parameters": 468010,
+  "val_accuracy": 0.9417,
+  "test_accuracy": 0.935,
+  "per_class_test_accuracy": {
+    "T-shirt/top": 0.907,
+    "Trouser": 0.992,
+    "Pullover": 0.916,
+    "Dress": 0.939,
+    "Coat": 0.906,
+    "Sandal": 0.982,
+    "Shirt": 0.769,
+    "Sneaker": 0.984,
+    "Bag": 0.993,
+    "Ankle boot": 0.962
+  },
+  "split": {
+    "train": 54000,
+    "val": 6000,
+    "test": 10000
+  },
+  "hyperparameters": {
+    "epochs": 15,
+    "batch_size": 128,
+    "lr": 0.002,
+    "optimizer": "AdamW(weight_decay=1e-4)",
+    "scheduler": "OneCycleLR",
+    "label_smoothing": 0.05,
+    "augmentation": "hflip + random shift <= 2px",
+    "seed": 42
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.0325,
+      "val_loss": 0.452,
+      "val_accuracy": 0.8305
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.7363,
+      "val_loss": 0.4103,
+      "val_accuracy": 0.8535
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.6872,
+      "val_loss": 0.3552,
+      "val_accuracy": 0.8792
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6441,
+      "val_loss": 0.3014,
+      "val_accuracy": 0.9008
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.6053,
+      "val_loss": 0.2957,
+      "val_accuracy": 0.898
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5821,
+      "val_loss": 0.2907,
+      "val_accuracy": 0.9122
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.5589,
+      "val_loss": 0.2513,
+      "val_accuracy": 0.9193
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.541,
+      "val_loss": 0.2621,
+      "val_accuracy": 0.9197
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.5328,
+      "val_loss": 0.2484,
+      "val_accuracy": 0.9245
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.5203,
+      "val_loss": 0.2239,
+      "val_accuracy": 0.932
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.5031,
+      "val_loss": 0.2194,
+      "val_accuracy": 0.9368
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.4948,
+      "val_loss": 0.2215,
+      "val_accuracy": 0.9387
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.4847,
+      "val_loss": 0.2088,
+      "val_accuracy": 0.9393
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.4779,
+      "val_loss": 0.2039,
+      "val_accuracy": 0.9417
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.4757,
+      "val_loss": 0.2017,
+      "val_accuracy": 0.9417
+    }
+  ],
+  "training_seconds": 101.7,
+  "device": "mps",
+  "torch_version": "2.16.0",
+  "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
+  "trained_at": "2026-12-23T05:44:27+00:00"
+}
