@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vision-api"
+version = "0.1.0"
+description = "Image classification API (FastAPI + PyTorch) with a CNN trained on Fashion-MNIST."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Hoang Nguyen" }]
+requires-python = ">=3.12"
+# torch/torchvision are pinned here; install them from the PyTorch CPU index
+# (https://download.pytorch.org/whl/cpu) to avoid pulling CUDA wheels on Linux.
+dependencies = [
+    "fastapi==0.168.4",
+    "uvicorn[standard]==0.58.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "python-multipart==0.0.37",
+    "numpy==2.5.5",
+    "opencv-python-headless==5.1.0.95",
+    "torch==2.16.0",
+]
+
+[project.optional-dependencies]
+train = [
+    "torchvision==0.29.2",
+    "matplotlib==3.11.2",
+]
+dev = [
+    "pytest==9.2.0",
+    "httpx==0.29.0",
+    "ruff==0.17.8",
+    "mypy==2.5.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+vision_api = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "training", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "PT", "C4"]
+ignore = ["N812"]  # `import torch.nn.functional as F` is the PyTorch convention
+
+[tool.ruff.lint.isort]
+known-first-party = ["vision_api", "tests"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "tests", "training", "scripts"]
+mypy_path = "src"
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = ["cv2", "cv2.*", "torchvision", "torchvision.*", "matplotlib", "matplotlib.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_decorators = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    # Starlette's TestClient now prefers httpx2; httpx still works and is what we pin.
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
